@@ -25,7 +25,7 @@ if [ ${#FILES[@]} -eq 0 ]; then
 fi
 
 for required in info.json connector.py operations.py client.py models.py playbooks/playbooks.json; do
-    printf '%s\n' "${FILES[@]}" | grep -qx "crowdstrike_guardian/$required" \
+    grep -qx "crowdstrike_guardian/$required" <<< "$(printf '%s\n' "${FILES[@]}")" \
         || { echo "package: crowdstrike_guardian/$required missing from the bundle (git add it?)" >&2; exit 1; }
 done
 
